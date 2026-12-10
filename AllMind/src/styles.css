@@ -1,0 +1,240 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sage: var(--sage);
+  --color-amber: var(--amber);
+  --color-paper-deep: var(--paper-deep);
+  --shadow-paper: var(--shadow-paper);
+  --shadow-bubble: var(--shadow-bubble);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Karla", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.955 0.017 85);
+  --foreground: oklch(0.27 0.008 85);
+  --card: oklch(0.982 0.01 85);
+  --card-foreground: oklch(0.27 0.008 85);
+  --popover: oklch(0.982 0.01 85);
+  --popover-foreground: oklch(0.27 0.008 85);
+  --primary: oklch(0.61 0.13 42);
+  --primary-foreground: oklch(0.98 0.01 85);
+  --secondary: oklch(0.92 0.02 85);
+  --secondary-foreground: oklch(0.27 0.008 85);
+  --muted: oklch(0.92 0.02 85);
+  --muted-foreground: oklch(0.52 0.015 85);
+  --accent: oklch(0.6 0.07 125);
+  --accent-foreground: oklch(0.98 0.01 85);
+  --destructive: oklch(0.55 0.19 27);
+  --destructive-foreground: oklch(0.98 0.01 85);
+  --border: oklch(0.86 0.02 85);
+  --input: oklch(0.86 0.02 85);
+  --ring: oklch(0.61 0.13 42);
+  --sage: oklch(0.6 0.07 125);
+  --amber: oklch(0.7 0.13 72);
+  --paper-deep: oklch(0.93 0.025 85);
+  --paper-dot: oklch(0.8 0.02 85);
+  --shadow-paper: 0 1px 0 oklch(0.27 0.008 85 / 6%), 0 6px 18px -10px oklch(0.27 0.008 85 / 25%);
+  --shadow-bubble: 0 18px 40px -18px oklch(0.61 0.13 42 / 45%), 0 2px 6px oklch(0.27 0.008 85 / 8%);
+  --chart-1: oklch(0.61 0.13 42);
+  --chart-2: oklch(0.6 0.07 125);
+  --chart-3: oklch(0.7 0.13 72);
+  --chart-4: oklch(0.45 0.03 85);
+  --chart-5: oklch(0.75 0.05 60);
+  --sidebar: oklch(0.982 0.01 85);
+  --sidebar-foreground: oklch(0.27 0.008 85);
+  --sidebar-primary: oklch(0.61 0.13 42);
+  --sidebar-primary-foreground: oklch(0.98 0.01 85);
+  --sidebar-accent: oklch(0.92 0.02 85);
+  --sidebar-accent-foreground: oklch(0.27 0.008 85);
+  --sidebar-border: oklch(0.86 0.02 85);
+  --sidebar-ring: oklch(0.61 0.13 42);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility paper {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 20% 10%, oklch(1 0 0 / 35%), transparent 45%),
+    radial-gradient(circle at 85% 90%, oklch(0.61 0.13 42 / 5%), transparent 40%);
+}
+
+@utility bubble-in {
+  animation: bubble-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+}
+.react-flow__node-concept,
+.react-flow__node-bubble {
+  cursor: grab;
+}
+.react-flow__node-bubble {
+  cursor: default;
+}
+
+.edge-label {
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--muted-foreground);
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Shared editor primitives: toolbar, inspector, image cards, and composers. */
+.react-flow {
+  --xy-selection-background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  --xy-selection-border: 1px solid var(--primary);
+}
+.map-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.map-icon svg,
+.map-button svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.map-icon:hover,
+.map-button:hover {
+  background-color: var(--secondary);
+}
+.map-icon:disabled,
+.map-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.map-icon:focus-visible,
+.map-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.map-input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline-color: var(--primary);
+}
+.react-flow .map-handle {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--card);
+  background: var(--primary);
+  opacity: 0.6;
+  z-index: 10;
+}
+.react-flow__node:hover .map-handle,
+.react-flow__node.selected .map-handle {
+  opacity: 1;
+}

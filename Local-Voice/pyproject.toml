@@ -1,0 +1,9 @@
+[project]
+name = "allmind-local-voice"
+version = "0.1.0"
+description = "Isolated, on-device speech tools for AllMind"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mlx-audio[stt,tts]", "soundfile"]
+
+[tool.uv]
+package = false

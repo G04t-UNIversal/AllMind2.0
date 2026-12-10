@@ -1,0 +1,10 @@
+{
+  "listening": {
+    "repository": "mlx-community/Qwen3-ASR-1.7B-8bit",
+    "revision": "a8379a2e2f9e313c9292cdf1af4055ab56d50d55"
+  },
+  "speaking": {
+    "repository": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+    "revision": "f35faf19b0cc2160865af64ecf0f22f83d335135"
+  }
+}

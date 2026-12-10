@@ -1,0 +1,21 @@
+#!/bin/zsh
+set -eu
+VOICE_ROOT="${0:A:h}"
+export UV_PROJECT_ENVIRONMENT="$VOICE_ROOT/.venv"
+export UV_CACHE_DIR="$VOICE_ROOT/.runtime/cache/uv"
+export UV_PYTHON_INSTALL_DIR="$VOICE_ROOT/.runtime/python"
+export HF_HOME="$VOICE_ROOT/.runtime/cache/huggingface"
+export HF_HUB_DISABLE_TELEMETRY=1
+export HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+export DO_NOT_TRACK=1
+export TOKENIZERS_PARALLELISM=false
+mkdir -p "$VOICE_ROOT/.runtime/cache" "$VOICE_ROOT/outputs"
+cd "$VOICE_ROOT"
+if [[ "${1:-}" == "install" ]]; then
+  exec uv sync --locked --python 3.12.14
+fi
+if [[ ! -x "$VOICE_ROOT/.venv/bin/python" ]]; then
+  print 'Run ./voice install first.' >&2
+  exit 1
+fi
+exec "$VOICE_ROOT/.venv/bin/python" "$VOICE_ROOT/manage.py" "$@"
